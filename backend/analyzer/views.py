@@ -2,11 +2,12 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, throttle_classes
 from rest_framework.response import Response
 from rest_framework import status
 
 from .serializers import AnalyzeRequestSerializer
+from .throttles import GlobalAnalysisThrottle
 from .services.gemini_service import (
     analyze_project_request,
     GeminiAnalysisError,
@@ -24,6 +25,7 @@ def health_check(request):
 
 
 @api_view(["POST"])
+@throttle_classes([GlobalAnalysisThrottle])
 def analyze_request(request):
     serializer = AnalyzeRequestSerializer(data=request.data)
 

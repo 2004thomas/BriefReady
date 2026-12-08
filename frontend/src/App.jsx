@@ -398,7 +398,7 @@ ${list(draftBrief.constraints)}
           {connection === "checking" && (
             <div className="loading-message">
               <span className="loading-spinner"></span>
-              Gemini is analyzing your project request.
+              AI is analyzing your project request.
               This may take a few seconds.
             </div>
           )}
